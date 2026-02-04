@@ -35,11 +35,11 @@ resource "aws_s3_object" "error" {
 }
 resource "aws_cloudfront_distribution" "cdn" {
 
-origin {
-  domain_name              = aws_s3_bucket.blog_bucket.bucket_regional_domain_name
-  origin_id                = "s3-blog-origin"
-  origin_access_control_id = aws_cloudfront_origin_access_control.oac.id
-}
+  origin {
+    domain_name              = aws_s3_bucket.blog_bucket.bucket_regional_domain_name
+    origin_id                = "s3-blog-origin"
+    origin_access_control_id = aws_cloudfront_origin_access_control.oac.id
+  }
 
 
 
