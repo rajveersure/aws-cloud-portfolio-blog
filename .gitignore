@@ -8,3 +8,7 @@ terraform.tfstate.backup
 # OS
 .DS_Store
 Thumbs.db
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
