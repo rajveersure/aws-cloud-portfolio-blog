@@ -34,10 +34,14 @@ resource "aws_s3_object" "error" {
   content_type = "text/html"
 }
 resource "aws_cloudfront_distribution" "cdn" {
-  origin {
-    domain_name = aws_s3_bucket.blog_bucket.bucket_regional_domain_name
-    origin_id   = "s3-blog-origin"
-  }
+
+origin {
+  domain_name              = aws_s3_bucket.blog_bucket.bucket_regional_domain_name
+  origin_id                = "s3-blog-origin"
+  origin_access_control_id = aws_cloudfront_origin_access_control.oac.id
+}
+
+
 
   enabled             = true
   default_root_object = "index.html"
@@ -71,4 +75,12 @@ resource "aws_cloudfront_distribution" "cdn" {
     Name = "Cloud Portfolio CDN"
   }
 }
+resource "aws_cloudfront_origin_access_control" "oac" {
+  name                              = "s3-blog-oac"
+  description                       = "OAC for S3 Cloud Portfolio"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
+
 
