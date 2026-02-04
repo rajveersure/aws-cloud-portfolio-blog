@@ -6,7 +6,7 @@ A static portfolio/blog website deployed on AWS using \*\*Terraform\*\*, \*\*S3\
 
 This project demonstrates Infrastructure as Code (IaC), CDN-based content delivery, and secure, scalable cloud architecture.
 
-
+https://d1cvadqd6j5ubq.cloudfront.net/
 
 ---
 
